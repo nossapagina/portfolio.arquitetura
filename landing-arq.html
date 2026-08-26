@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ═══════════════════════════════════════════════════════════════════════
+     LANDING PAGE · ARQUITETA  (template editável)
+     ─────────────────────────────────────────────────────────────────────
+     COMO EDITAR:
+       • Procure os marcadores [EDITAR] ao longo do código.
+       • Troque o número do WhatsApp: procure por "wa.me/55..." (4 lugares).
+       • Só "Agendar conversa" e "Pedir orçamento" vão pro WhatsApp.
+         O resto do menu é âncora interna (rola na própria página).
+     ═══════════════════════════════════════════════════════════════════════ -->
+<title>Nome da Arquiteta · Arquiteta em [Cidade] e online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,600;1,6..96,500;1,6..96,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F1EB;         /* osso quente */
+  --bg-2:#E8E2D6;       /* areia / greige */
+  --ink:#23211D;        /* quase-preto quente */
+  --ink-soft:#5d594f;   /* texto secundário */
+  --char:#2E2A24;       /* carvão — acento principal */
+  --char-deep:#191712;  /* carvão escuro */
+  --ochre:#A9793C;      /* ocre / latão */
+  --ochre-soft:#d3ad74;
+  --card:#FFFFFF;
+  --line:rgba(35,33,29,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+
+/* util ---------------------------------------------------- */
+.wrap{width:100%;max-width:660px;margin:0 auto;padding:0 22px}
+.eyebrow{font-size:.72rem;font-weight:600;letter-spacing:2.6px;text-transform:uppercase;color:var(--ochre);display:inline-block}
+.section{padding:64px 0}
+.section-head{text-align:center;margin-bottom:34px}
+.section-head h2{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:600;font-size:2.1rem;line-height:1.14;margin-top:8px;color:var(--ink)}
+.section-head p{color:var(--ink-soft);font-size:.98rem;margin-top:12px;max-width:470px;margin-left:auto;margin-right:auto}
+.alt{background:var(--bg-2)}
+
+/* esquadro-assinatura (marcador técnico) ------------------ */
+.mark{width:18px;height:18px;flex:0 0 auto;color:var(--ochre);stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* botões -------------------------------------------------- */
+.btn{display:inline-flex;align-items:center;gap:10px;justify-content:center;font-weight:600;font-size:.98rem;text-decoration:none;border-radius:4px;padding:15px 26px;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;cursor:pointer;border:none;color:inherit}
+.btn-primary{background:var(--char);color:#fff;box-shadow:0 8px 22px rgba(46,42,36,.22)}
+.btn-primary:hover{background:var(--char-deep);transform:translateY(-2px);box-shadow:0 12px 28px rgba(46,42,36,.3)}
+.btn-ghost{background:transparent;color:var(--char);border:1.5px solid rgba(46,42,36,.35)}
+.btn-ghost:hover{background:rgba(46,42,36,.05);transform:translateY(-2px)}
+.wa-ico{width:18px;height:18px;fill:currentColor}
+
+/* NAV ----------------------------------------------------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(244,241,235,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:58px}
+.nav-brand{font-family:'Bodoni Moda',serif;font-weight:600;font-size:1.1rem;letter-spacing:.5px}
+.nav-links{display:flex;gap:22px}
+.nav-links a{font-size:.86rem;font-weight:500;color:var(--ink-soft);text-decoration:none;transition:color .15s}
+.nav-links a:hover{color:var(--char)}
+.nav-cta{font-size:.82rem!important;padding:9px 18px}
+@media(max-width:760px){.nav-links{display:none}}
+
+/* HERO ---------------------------------------------------- */
+.hero{position:relative;padding:60px 0 56px;text-align:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(var(--ochre) 1px,transparent 1px),linear-gradient(90deg,var(--ochre) 1px,transparent 1px);background-size:40px 40px;opacity:.05}
+.hero-inner{position:relative;z-index:1}
+.hero .eyebrow{margin-bottom:20px}
+.hero h1{font-family:'Bodoni Moda',serif;font-weight:600;font-size:clamp(2rem,7.2vw,3.1rem);line-height:1.1;letter-spacing:-.2px;color:var(--ink)}
+.hero h1 em{font-style:italic;color:var(--char)}
+.hero-sub{font-size:1.05rem;color:var(--ink-soft);max-width:490px;margin:20px auto 0;line-height:1.55}
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.hero-portrait{width:150px;height:150px;margin:0 auto 26px;border-radius:6px;padding:5px;background:conic-gradient(from 210deg,var(--ochre-soft),var(--char),var(--ochre-soft),var(--char));box-shadow:0 12px 34px rgba(46,42,36,.18)}
+.hero-portrait img{width:100%;height:100%;border-radius:3px;object-fit:cover;border:3px solid var(--bg)}
+.trust-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.trust{font-size:.72rem;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:var(--char);border:1px solid rgba(46,42,36,.24);padding:6px 13px;border-radius:3px}
+
+/* EXPERIÊNCIA (etapas) ------------------------------------ */
+.ritual{display:flex;flex-direction:column;gap:16px}
+.ritual-step{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px}
+.ritual-num{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:600;font-size:1.6rem;color:var(--ochre);flex:0 0 auto;line-height:1;min-width:34px}
+.ritual-step h3{font-size:1.08rem;font-weight:700;margin-bottom:5px}
+.ritual-step p{color:var(--ink-soft);font-size:.95rem}
+
+/* SOBRE --------------------------------------------------- */
+.about{display:flex;flex-direction:column;gap:24px;align-items:center;text-align:center}
+.about-photo{width:100%;max-width:360px;aspect-ratio:4/5;border-radius:8px;overflow:hidden;box-shadow:0 14px 40px rgba(35,33,29,.16)}
+.about-photo img{width:100%;height:100%;object-fit:cover}
+.about-text h2{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:600;font-size:2rem;margin-bottom:14px}
+.about-text p{color:var(--ink-soft);margin-bottom:12px}
+.about-text .sign{font-family:'Bodoni Moda',serif;font-style:italic;font-size:1.35rem;color:var(--char);margin-top:6px}
+
+/* SERVIÇOS ------------------------------------------------ */
+.price-card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.price-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px 22px;border-bottom:1px solid var(--line)}
+.price-row:last-child{border-bottom:none}
+.price-name{font-weight:600;font-size:.98rem}
+.price-name span{display:block;font-weight:400;font-size:.82rem;color:var(--ink-soft);margin-top:2px}
+.price-val{font-family:'Bodoni Moda',serif;font-weight:600;font-style:italic;font-size:1.05rem;color:var(--char);white-space:nowrap}
+.price-note{text-align:center;font-size:.85rem;color:var(--ink-soft);margin-top:16px}
+
+/* PROJETOS (galeria) ------------------------------------- */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gallery a{aspect-ratio:1;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.gallery a:hover img{transform:scale(1.06)}
+@media(max-width:480px){.gallery{grid-template-columns:repeat(2,1fr)}}
+
+/* COMO FUNCIONA (accordion) ------------------------------- */
+.acc{display:flex;flex-direction:column;gap:10px}
+.acc details{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.acc summary{list-style:none;cursor:pointer;padding:17px 20px;font-weight:600;font-size:.98rem;display:flex;align-items:center;gap:12px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .plus{margin-left:auto;color:var(--ochre);font-size:1.3rem;transition:transform .2s;line-height:1}
+.acc details[open] summary .plus{transform:rotate(45deg);color:var(--char)}
+.acc .acc-body{padding:0 20px 18px 50px;color:var(--ink-soft);font-size:.94rem}
+
+/* DEPOIMENTOS -------------------------------------------- */
+.quotes{display:flex;flex-direction:column;gap:14px}
+.quote{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.quote p{font-size:1rem;color:var(--ink);line-height:1.6;font-style:italic}
+.quote .who{display:flex;align-items:center;gap:12px;margin-top:16px}
+.quote .ava{width:38px;height:38px;border-radius:4px;background:var(--char);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.9rem;flex:0 0 auto}
+.quote .who b{font-size:.9rem;font-weight:600}
+.quote .who span{display:block;font-size:.8rem;color:var(--ink-soft);font-weight:400}
+
+/* CTA FINAL ---------------------------------------------- */
+.final{text-align:center;background:var(--char);color:#fff;border-radius:14px;padding:48px 26px;margin:0 22px;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--ochre-soft) 1px,transparent 1px),linear-gradient(90deg,var(--ochre-soft) 1px,transparent 1px);background-size:38px 38px;opacity:.08}
+.final>*{position:relative;z-index:1}
+.final h2{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:600;font-size:2.1rem;line-height:1.12}
+.final p{color:rgba(255,255,255,.82);margin:14px auto 26px;max-width:430px}
+.final .btn-primary{background:#fff;color:var(--char);box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.final .btn-primary:hover{background:#efeae1}
+.final .btn-ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+.final .btn-ghost:hover{background:rgba(255,255,255,.1)}
+.final-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* LOCAL + FOOTER ----------------------------------------- */
+.local{text-align:center;padding:48px 0 24px}
+.local .place{font-family:'Bodoni Moda',serif;font-style:italic;font-size:1.35rem;margin:6px 0 4px}
+.local .addr{color:var(--ink-soft);font-size:.95rem;line-height:1.6}
+.socials{display:flex;gap:18px;justify-content:center;margin:20px 0}
+.socials a{color:var(--char);text-decoration:none;font-weight:600;font-size:.9rem;border-bottom:1.5px solid transparent;transition:border-color .15s;padding-bottom:2px}
+.socials a:hover{border-color:var(--char)}
+.credit{text-align:center;font-size:.72rem;color:#a89f90;padding:24px 0 40px;letter-spacing:.3px}
+.credit a{color:var(--ochre);text-decoration:none}
+
+/* reveal -------------------------------------------------- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ═══════ NAV ═══════ -->
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <span class="nav-brand">Nome da Arquiteta</span> <!-- [EDITAR] -->
+    <div class="nav-links">
+      <a href="#experiencia">A experiência</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#como-funciona">Como funciona</a>
+    </div>
+    <!-- [EDITAR WhatsApp] -->
+    <a class="btn btn-primary nav-cta" href="https://wa.me/5519999999999?text=Oi!%20Quero%20agendar%20uma%20conversa%20sobre%20meu%20projeto" target="_blank" rel="noopener">Agendar</a>
+  </div>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<header class="hero">
+  <div class="wrap hero-inner reveal">
+    <div class="hero-portrait">
+      <!-- [EDITAR] foto da profissional -->
+      <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" alt="Foto da arquiteta">
+    </div>
+    <span class="eyebrow">Arquiteta · [Cidade] e projetos online</span> <!-- [EDITAR] -->
+    <!-- [EDITAR headline] -->
+    <h1>A sua casa não é só um espaço...<br><em>é o lugar onde a sua vida vai acontecer todos os dias.</em></h1>
+    <p class="hero-sub">Cada projeto começa por você, pela sua rotina, pelo jeito que você quer viver. Eu transformo isso em um espaço que é a sua cara, sem projeto genérico, sem dor de cabeça, do primeiro rabisco até a obra pronta.</p>
+    <div class="hero-ctas">
+      <!-- [EDITAR WhatsApp] -->
+      <a class="btn btn-primary" href="https://wa.me/5519999999999?text=Oi!%20Quero%20agendar%20uma%20conversa%20sobre%20meu%20projeto" target="_blank" rel="noopener">
+        <svg class="wa-ico" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.5-.3.3c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3Z"/></svg>
+        Agendar conversa
+      </a>
+      <!-- [EDITAR WhatsApp] orçamento também vai pro WhatsApp -->
+      <a class="btn btn-ghost" href="https://wa.me/5519999999999?text=Oi!%20Quero%20pedir%20um%20or%C3%A7amento" target="_blank" rel="noopener">Pedir orçamento</a>
+    </div>
+    <div class="trust-row">
+      <span class="trust">+ de X projetos entregues</span> <!-- [EDITAR] -->
+      <span class="trust">Do conceito à obra</span>
+      <span class="trust">+X anos de experiência</span>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════ A EXPERIÊNCIA ═══════ -->
+<section class="section" id="experiencia">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">A experiência</span>
+      <h2>Não é só uma planta bonita.<br>É a sua vida cabendo no espaço.</h2>
+      <p>Da primeira conversa até o dia que você recebe a chave na mão... cada etapa foi pensada pra você viver esse processo com tranquilidade e sem susto.</p>
+    </div>
+    <div class="ritual">
+      <div class="ritual-step reveal">
+        <span class="ritual-num">01</span>
+        <div>
+          <h3>Antes</h3>
+          <p>A gente conversa antes de qualquer desenho. Eu entendo a sua rotina, o seu gosto, quanto você quer investir e o que não pode faltar na sua casa... o projeto parte de você, não de um modelo pronto.</p>
+        </div>
+      </div>
+      <div class="ritual-step reveal">
+        <span class="ritual-num">02</span>
+        <div>
+          <h3>Durante</h3>
+          <p>Eu transformo tudo isso em projeto, com cada detalhe pensado pra funcionar de verdade no seu dia a dia. Você acompanha de perto e a gente ajusta junto até ficar do seu jeito.</p>
+        </div>
+      </div>
+      <div class="ritual-step reveal">
+        <span class="ritual-num">03</span>
+        <div>
+          <h3>Depois</h3>
+          <p>Na hora da obra você não fica sozinho. Eu acompanho pra garantir que o que a gente desenhou saia do papel exatamente como planejado, sem surpresa e sem retrabalho.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SOBRE ═══════ -->
+<section class="section alt" id="sobre">
+  <div class="wrap">
+    <div class="about">
+      <div class="about-photo reveal">
+        <!-- [EDITAR] foto trabalhando / retrato -->
+        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=500&q=80" alt="A profissional">
+      </div>
+      <div class="about-text reveal">
+        <span class="eyebrow">Quem vai assinar o seu projeto</span>
+        <!-- [EDITAR toda a história] -->
+        <h2>Prazer, sou a [Nome]</h2>
+        <p>Sou arquiteta há [X] anos, e acredito que uma boa casa não é a mais cara nem a mais cheia de coisa. É a que combina com quem vive nela. Cada projeto que eu assino carrega uma verdade: espaço bom é aquele que faz sentido pra sua vida.</p>
+        <p>Você não é mais um projeto na esteira. É atendimento próximo, escuta de verdade, e a segurança de saber que quem está desenhando a sua casa respeita o seu bolso, o seu tempo e o jeito que você quer viver acima de qualquer tendência.</p>
+        <p class="sign">— [Nome], sua arquiteta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ SERVIÇOS ═══════ -->
+<section class="section" id="servicos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Serviços</span>
+      <h2>Do rabisco<br>à chave na mão</h2>
+      <p>Cada projeto é feito sob medida pra você. Escolha por onde a gente começa.</p>
+    </div>
+    <div class="price-card reveal">
+      <!-- [EDITAR serviços] -->
+      <div class="price-row">
+        <div class="price-name">Projeto de interiores <span>cada ambiente pensado pro seu dia a dia</span></div>
+        <div class="price-val">sob consulta</div>
+      </div>
+      <div class="price-row">
+        <div class="price-name">Projeto arquitetônico <span>a planta completa da sua casa</span></div>
+        <div class="price-val">sob consulta</div>
+      </div>
+      <div class="price-row">
+        <div class="price-name">Reforma <span>repensar e renovar o que você já tem</span></div>
+        <div class="price-val">sob consulta</div>
+      </div>
+      <div class="price-row">
+        <div class="price-name">Consultoria <span>uma orientação pontual pra destravar</span></div>
+        <div class="price-val">a partir de R$ 00</div>
+      </div>
+      <div class="price-row">
+        <div class="price-name">Acompanhamento de obra <span>pra sair do papel sem susto</span></div>
+        <div class="price-val">sob consulta</div>
+      </div>
+    </div>
+    <p class="price-note reveal">O valor depende do tamanho e do escopo do seu projeto. Me chama no WhatsApp que eu monto um orçamento pra você.</p> <!-- [EDITAR] -->
+  </div>
+</section>
+
+<!-- ═══════ PROJETOS ═══════ -->
+<section class="section alt" id="projetos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Projetos</span>
+      <h2>Alguns espaços<br>que ganharam vida</h2>
+    </div>
+    <div class="gallery reveal">
+      <!-- [EDITAR] fotos reais dos projetos -->
+      <a href="#"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&q=80" alt="Projeto"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=400&q=80" alt="Projeto"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=400&q=80" alt="Projeto"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&q=80" alt="Projeto"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=400&q=80" alt="Projeto"></a>
+      <a href="#"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=400&q=80" alt="Projeto"></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ COMO FUNCIONA ═══════ -->
+<section class="section" id="como-funciona">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Como funciona</span>
+      <h2>Cada etapa,<br>no seu tempo</h2>
+      <p>Pra você entender direitinho o caminho, já deixo tudo claro aqui... qualquer dúvida, é só me chamar no WhatsApp.</p>
+    </div>
+    <div class="acc reveal">
+      <!-- [EDITAR conteúdo] -->
+      <details open>
+        <summary>
+          <svg class="mark" viewBox="0 0 24 24"><path d="M5 3 L5 19 L19 19 Z"/></svg>
+          Levantamento e briefing
+          <span class="plus">+</span>
+        </summary>
+        <div class="acc-body"><!-- [EDITAR] conte como você entende o cliente e mede o espaço nessa etapa --></div>
+      </details>
+      <details>
+        <summary>
+          <svg class="mark" viewBox="0 0 24 24"><path d="M5 3 L5 19 L19 19 Z"/></svg>
+          Estudo preliminar
+          <span class="plus">+</span>
+        </summary>
+        <div class="acc-body">As primeiras ideias ganham forma. Você vê as propostas, dá o seu palpite e a gente vai lapidando junto até bater com o que você imaginou.</div>
+      </details>
+      <details>
+        <summary>
+          <svg class="mark" viewBox="0 0 24 24"><path d="M5 3 L5 19 L19 19 Z"/></svg>
+          Projeto executivo
+          <span class="plus">+</span>
+        </summary>
+        <div class="acc-body">O detalhamento completo, com tudo especificado pra obra andar sem improviso. É o projeto pronto pra virar realidade.</div>
+      </details>
+      <details>
+        <summary>
+          <svg class="mark" viewBox="0 0 24 24"><path d="M5 3 L5 19 L19 19 Z"/></svg>
+          Acompanhamento de obra
+          <span class="plus">+</span>
+        </summary>
+        <div class="acc-body">Eu acompanho a execução pra garantir que tudo saia como planejado. Você fica tranquila sabendo que tem alguém de olho em cada detalhe.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ DEPOIMENTOS ═══════ -->
+<section class="section alt" id="depoimentos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Quem já morou nas minhas plantas</span>
+      <h2>O que meus clientes<br>têm pra contar</h2>
+    </div>
+    <div class="quotes">
+      <!-- [EDITAR depoimentos reais] -->
+      <div class="quote reveal">
+        <p>"Ela entendeu como a gente vive antes de desenhar qualquer coisa. Hoje a casa é a nossa cara e funciona pra caramba."</p>
+        <div class="who"><span class="ava">A</span><b>Nome S.<span>projeto de interiores</span></b></div>
+      </div>
+      <div class="quote reveal">
+        <p>"Eu tinha medo de reforma virar dor de cabeça. Foi o contrário, ela acompanhou tudo de perto e não teve susto nenhum."</p>
+        <div class="who"><span class="ava">R</span><b>Nome M.<span>reforma completa</span></b></div>
+      </div>
+      <div class="quote reveal">
+        <p>"Achei que projeto de arquiteta não cabia no meu orçamento. Ela respeitou cada real e ainda entregou além do que eu esperava."</p>
+        <div class="who"><span class="ava">C</span><b>Nome R.<span>projeto arquitetônico</span></b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ DÚVIDAS ═══════ -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Dúvidas honestas</span>
+      <h2>O que todo mundo<br>quer saber antes de começar</h2>
+    </div>
+    <div class="acc reveal">
+      <!-- [EDITAR FAQ] -->
+      <details>
+        <summary>
+          <svg class="mark" viewBox="0 0 24 24"><path d="M5 3 L5 19 L19 19 Z"/></svg>
+          Preciso já ter o terreno ou a obra pra começar?
+          <span class="plus">+</span>
+        </summary>
+        <div class="acc-body">Não. Dá pra começar desde a ideia. Me chama no WhatsApp que eu te digo qual é o melhor primeiro passo pro seu caso.</div>
+      </details>
+      <details>
+        <summary>
+          <svg class="mark" viewBox="0 0 24 24"><path d="M5 3 L5 19 L19 19 Z"/></svg>
+          Atende à distância?
+          <span class="plus">+</span>
+        </summary>
+        <div class="acc-body">Atendo. Muitos projetos eu faço online, pra qualquer cidade. Presencial eu atendo em [Cidade] e região.</div>
+      </details>
+      <details>
+        <summary>
+          <svg class="mark" viewBox="0 0 24 24"><path d="M5 3 L5 19 L19 19 Z"/></svg>
+          Faz projeto pequeno, de um ambiente só?
+          <span class="plus">+</span>
+        </summary>
+        <div class="acc-body">Faço sim. Não precisa ser a casa inteira. Pode ser um único ambiente ou uma consultoria pontual pra destravar uma dúvida.</div>
+      </details>
+      <details>
+        <summary>
+          <svg class="mark" viewBox="0 0 24 24"><path d="M5 3 L5 19 L19 19 Z"/></svg>
+          Quanto tempo leva um projeto?
+          <span class="plus">+</span>
+        </summary>
+        <div class="acc-body">Depende do tamanho e do escopo. Na nossa primeira conversa eu já te dou um prazo real, sem enrolação.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CTA FINAL ═══════ -->
+<section class="section" style="padding-bottom:12px">
+  <div class="final reveal">
+    <h2>Bora tirar a sua casa do papel?</h2>
+    <p>Me chama no WhatsApp! Tiro qualquer dúvida que você ainda tiver, e a gente começa a desenhar o seu espaço :)</p>
+    <div class="final-ctas">
+      <!-- [EDITAR WhatsApp] -->
+      <a class="btn btn-primary" href="https://wa.me/5519999999999?text=Oi!%20Quero%20agendar%20uma%20conversa%20sobre%20meu%20projeto" target="_blank" rel="noopener">
+        <svg class="wa-ico" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.5-.3.3c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3Z"/></svg>
+        Agendar conversa
+      </a>
+      <a class="btn btn-ghost" href="https://wa.me/5519999999999?text=Oi!%20Quero%20pedir%20um%20or%C3%A7amento" target="_blank" rel="noopener">Pedir orçamento</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ LOCAL + FOOTER ═══════ -->
+<section class="local">
+  <div class="wrap">
+    <span class="eyebrow">Onde me encontrar</span> <!-- [EDITAR] -->
+    <p class="place">Nome do Escritório</p>
+    <p class="addr">Rua Exemplo, 000 · Bairro · [Cidade]<br>Atendimento presencial e projetos online pra todo o Brasil</p>
+    <div class="socials">
+      <a href="https://instagram.com/seu_arroba" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://tiktok.com/@seu_arroba" target="_blank" rel="noopener">TikTok</a>
+    </div>
+  </div>
+</section>
+
+<p class="credit">página by <a href="#" target="_blank" rel="noopener">The Landing Lab</a></p> <!-- [EDITAR / remover] -->
+
+<script>
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
